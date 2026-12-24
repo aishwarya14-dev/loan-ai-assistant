@@ -1,11 +1,9 @@
 package com.aishwarya.ai_gateway.service;
 
-import lombok.AllArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
 @Service
-@AllArgsConstructor
 public class AssistantService {
     private final ChatClient chatClient;
 
@@ -13,5 +11,11 @@ public class AssistantService {
         this.chatClient = chatClient;
     }
 
+    public String getResponse(String message){
+        return chatClient.prompt()
+                .user(message)
+                .call()
+                .content();
+    }
 
 }
