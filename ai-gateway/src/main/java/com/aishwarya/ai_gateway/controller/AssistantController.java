@@ -1,5 +1,7 @@
 package com.aishwarya.ai_gateway.controller;
 
+import com.aishwarya.ai_gateway.dto.ChatRequest;
+import com.aishwarya.ai_gateway.dto.ChatResponse;
 import com.aishwarya.ai_gateway.service.AssistantService;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,9 +21,8 @@ public class AssistantController {
     }
 
     @PostMapping("/chat")
-    public Map<String,String> chat(@RequestBody Map<String,String> request){
-        String answer = assistantService.getResponse(request.get("message"));
-        return Map.of("answer", answer);
+    public ChatResponse chat(@RequestBody ChatRequest request){
+        return assistantService.getResponse(request);
     }
 
 }
